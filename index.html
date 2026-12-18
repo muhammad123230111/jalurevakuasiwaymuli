@@ -146,7 +146,7 @@
             text-decoration: none;
             font-size: 10px;
             font-weight: 700;
-            padding: 4px 7px;
+            padding: 4px 8px;
             border-radius: 6px;
             background: #ffffff;
             color: #0f766e;
@@ -283,7 +283,6 @@
                 <span class="dl-name">Administrasi Desa</span>
                 <div style="display:flex; gap:4px;">
                     <a class="dl-btn" href="./administrasi.geojson" download>GeoJSON</a>
-                    <a class="dl-btn" href="./administrasi_shp.zip" download>SHP</a>
                     <button class="dl-btn" onclick="downloadCSV('admin')">CSV</button>
                 </div>
             </div>
@@ -292,7 +291,6 @@
                 <span class="dl-name">Jalur Evakuasi</span>
                 <div style="display:flex; gap:4px;">
                     <a class="dl-btn" href="./jalur_evakuasi.geojson" download>GeoJSON</a>
-                    <a class="dl-btn" href="./jalur_evakuasi_shp.zip" download>SHP</a>
                     <button class="dl-btn" onclick="downloadCSV('jalur')">CSV</button>
                 </div>
             </div>
@@ -300,8 +298,7 @@
             <div class="dl-card">
                 <span class="dl-name">Titik Evakuasi</span>
                 <div style="display:flex; gap:4px;">
-                    <a class="dl-btn" href="./TitikEvakuasi.geojson" download>GeoJSON</a>
-                    <a class="dl-btn" href="./titik_evakuasi_shp.zip" download>SHP</a>
+                    <a class="dl-btn" href="./Titik_Evakuasi.geojson" download>GeoJSON</a>
                     <button class="dl-btn" onclick="downloadCSV('titik')">CSV</button>
                 </div>
             </div>
@@ -339,7 +336,7 @@
                 </table>
             </div>
             <div class="meta-box">
-                <h4>3. Titik Evakuasi (TitikEvakuasi.geojson)</h4>
+                <h4>3. Titik Evakuasi (Titik_Evakuasi.geojson)</h4>
                 <table>
                     <tr><td>Geometri</td><td>Point</td></tr>
                     <tr><td>Tahun Akuisisi</td><td>2025</td></tr>
@@ -367,7 +364,7 @@
             <div class="arch-arrow">▼</div>
             <div class="meta-box">
                 <h4>3. Client Tier (Web Browser)</h4>
-                Dibangun dengan <strong>HTML5, CSS3, JavaScript &amp; Leaflet.js</strong> dengan antarmuka <em>floating dashboard</em> untuk peta interaktif, ganti basemap, fokus layer, pop-up atribut, dan unduhan data (GeoJSON, SHP &amp; CSV).
+                Dibangun dengan <strong>HTML5, CSS3, JavaScript &amp; Leaflet.js</strong> dengan antarmuka <em>floating dashboard</em> untuk peta interaktif, ganti basemap, fokus layer, pop-up atribut, dan unduhan data (GeoJSON &amp; CSV).
             </div>
         </div>
     </div>
@@ -446,7 +443,7 @@
 
     muatLayer('admin', './administrasi.geojson', 'Administrasi Desa', 'paneAdmin', { color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.08 });
     muatLayer('jalur', './jalur_evakuasi.geojson', 'Jalur Evakuasi', 'paneJalur', { color: '#eab308', weight: 4 });
-    muatLayer('titik', './TitikEvakuasi.geojson', 'Titik Evakuasi', 'paneTitik', null);
+    muatLayer('titik', './Titik_Evakuasi.geojson', 'Titik Evakuasi', 'paneTitik', null);
 
     function toggleLayer(key, checked) {
         var layer = layers[key];
