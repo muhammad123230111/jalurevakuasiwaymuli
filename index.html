@@ -3,442 +3,288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIPETA TSUNAMI — Pesisir Teluk Lampung (Waymuli, Kalianda)</title>
+    <title>DASHBOARD JALUR EVAKUASI TSUNAMI — DESA WAYMULI</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: #e2e8f0; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; background: #1e2022; color: #e2e8f0; overflow: hidden; }
 
-        #map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-
-        /* Topbar Melayang */
-        .floating-topbar {
-            position: absolute;
-            top: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            background: rgba(15, 118, 110, 0.94);
-            backdrop-filter: blur(8px);
-            color: #ffffff;
-            padding: 10px 22px;
-            border-radius: 50px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            white-space: nowrap;
-        }
-        .topbar-pill {
-            background: #f59e0b;
-            color: #0f172a;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 20px;
-            letter-spacing: 0.6px;
-        }
-        .topbar-title h1 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.2px; }
-        .topbar-title p { margin: 0; font-size: 10.5px; color: #ccfbf1; }
-
-        /* Tombol Rumah (Home) & Orang (Street View) tepat di bawah tombol + - */
-        .map-tools {
-            position: absolute;
-            top: 84px;
-            left: 10px;
-            z-index: 1000;
+        /* HEADER ATAS (Putih seperti referensi) */
+        .topbar {
+            height: 54px;
             background: #ffffff;
-            border-radius: 4px;
-            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
-            border: 2px solid rgba(0, 0, 0, 0.2);
-            background-clip: padding-box;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .tool-btn {
-            width: 30px;
-            height: 30px;
-            border: none;
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            color: #0f766e;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            transition: background 0.15s;
-        }
-        .tool-btn:last-child { border-bottom: none; }
-        .tool-btn:hover { background: #f0fdfa; }
-        .tool-btn svg { width: 16px; height: 16px; }
-
-        /* Panel Kanan Melayang */
-        .floating-panel {
-            position: absolute;
-            top: 78px;
-            right: 16px;
-            bottom: 24px;
-            width: 345px;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .panel-nav {
-            display: flex;
-            padding: 8px;
-            gap: 6px;
-            background: #f1f5f9;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .nav-pill {
-            flex: 1;
-            border: none;
-            background: transparent;
-            padding: 7px 6px;
-            border-radius: 10px;
-            font-size: 11.5px;
-            font-weight: 600;
-            color: #475569;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .nav-pill.active {
-            background: #0f766e;
-            color: #ffffff;
-            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.3);
-        }
-
-        .panel-body {
-            flex: 1;
-            overflow-y: auto;
-            padding: 14px;
-            font-size: 12.5px;
             color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            border-bottom: 2px solid #cbd5e1;
         }
-        .tab-pane { display: none; }
-        .tab-pane.active { display: block; }
+        .topbar-left { display: flex; align-items: center; gap: 12px; }
+        .logo-circle {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: #fff; font-weight: 800; font-size: 10px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .topbar-title h1 { margin: 0; font-size: 16px; font-weight: 700; color: #334155; letter-spacing: 0.3px; }
+        .topbar-title p { margin: 0; font-size: 10.5px; color: #64748b; }
+        .topbar-right { display: flex; gap: 8px; }
+        .bm-pill {
+            border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+            font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+        }
+        .bm-pill.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
-        .group-label {
-            font-size: 10px;
+        /* GRID UTAMA DASHBOARD */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            grid-template-rows: 1fr 195px;
+            gap: 8px;
+            padding: 8px;
+            height: calc(100vh - 54px);
+            background: #141618;
+        }
+
+        .panel {
+            background: #232629;
+            border: 1px solid #33373b;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .panel-header {
+            background: #2b2f33;
+            padding: 6px 12px;
+            font-size: 10.5px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.7px;
-            color: #0f766e;
-            margin: 0 0 8px 0;
+            letter-spacing: 0.6px;
+            color: #e2e8f0;
+            border-bottom: 1px solid #3a3f44;
+            text-align: center;
         }
 
-        .layer-item {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 9px 11px;
-            margin-bottom: 8px;
-            transition: border-color 0.2s;
-        }
-        .layer-item:hover { border-color: #14b8a6; }
-        .layer-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            font-weight: 600;
-            font-size: 11.5px;
-        }
-        .layer-left {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            cursor: pointer;
-        }
-        .layer-top input[type="checkbox"] { accent-color: #0f766e; width: 15px; height: 15px; cursor: pointer; }
+        /* PETA (Kiri Atas) */
+        .map-panel { grid-column: 1 / 2; grid-row: 1 / 2; position: relative; }
+        #map { width: 100%; height: 100%; }
 
-        /* Ikon Legenda */
-        .legend-point { width: 12px; height: 12px; background: #16a34a; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #16a34a; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-        .legend-line { width: 18px; height: 4px; background: #eab308; border: 1px solid #a16207; border-radius: 2px; display: inline-block; flex-shrink: 0; }
-        .legend-admin { width: 18px; height: 12px; background: rgba(220, 38, 38, 0.08); border: 2px solid #dc2626; border-radius: 2px; display: inline-block; flex-shrink: 0; }
-
-        .dl-card {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 8px 10px;
-            margin-bottom: 7px;
+        /* Tombol Alat Peta (Home & Street View) */
+        .map-tools {
+            position: absolute; top: 82px; left: 10px; z-index: 900;
+            background: #232629; border: 1px solid #475569; border-radius: 4px;
+            display: flex; flex-direction: column; overflow: hidden;
         }
-        .dl-name { font-size: 11.5px; font-weight: 600; color: #334155; }
-        .dl-btn {
-            text-decoration: none;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 4px 8px;
+        .tool-btn {
+            width: 30px; height: 30px; border: none; background: transparent;
+            border-bottom: 1px solid #3a3f44; color: #f8fafc; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 14px;
+        }
+        .tool-btn:last-child { border-bottom: none; }
+        .tool-btn:hover { background: #0f766e; }
+
+        /* SIDEBAR KANAN (Memanjang dari Atas ke Bawah) */
+        .right-col {
+            grid-column: 2 / 3;
+            grid-row: 1 / 3;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+        }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .kpi-card {
+            background: #232629;
+            border: 1px solid #33373b;
             border-radius: 6px;
-            background: #ffffff;
-            color: #0f766e;
-            border: 1px solid #99f6e4;
-            cursor: pointer;
-            transition: all 0.2s;
+            padding: 12px 10px;
+            text-align: center;
         }
-        .dl-btn:hover { background: #0f766e; color: #ffffff; border-color: #0f766e; }
+        .kpi-label { font-size: 10.5px; color: #94a3b8; margin-bottom: 4px; }
+        .kpi-value { font-size: 26px; font-weight: 800; color: #f8fafc; line-height: 1.1; }
+        .kpi-accent { color: #f59e0b; }
 
-        /* Basemap Kiri Bawah */
-        .basemap-floating {
-            position: absolute;
-            bottom: 24px;
-            left: 16px;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            padding: 6px;
-            border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
-            display: flex;
-            gap: 6px;
-            border: 1px solid #e2e8f0;
+        /* Tabel Mini Ringkasan Layer & Unduh */
+        .mini-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .mini-table th {
+            background: #1b1e20; color: #38bdf8; padding: 6px 8px;
+            text-align: left; border-bottom: 1px solid #3a3f44; font-weight: 700;
         }
-        .bm-btn {
-            border: none;
-            background: transparent;
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 600;
-            color: #475569;
-            cursor: pointer;
+        .mini-table td {
+            padding: 7px 8px; border-bottom: 1px solid #303438; color: #e2e8f0;
+            vertical-align: middle;
         }
-        .bm-btn.active { background: #0f766e; color: #fff; }
+        .mini-btn {
+            background: #334155; color: #fff; border: none; border-radius: 4px;
+            padding: 3px 6px; font-size: 9.5px; font-weight: 700; cursor: pointer;
+            text-decoration: none; display: inline-block;
+        }
+        .mini-btn:hover { background: #0f766e; }
 
-        .reset-btn {
-            width: 100%;
-            padding: 8px;
-            border: none;
-            border-radius: 10px;
-            background: #0f766e;
-            color: #fff;
-            font-weight: 600;
-            font-size: 12px;
-            cursor: pointer;
-            margin-bottom: 12px;
+        /* BARIS BAWAH (Kiri: Profil, Donat, Batang) */
+        .bottom-row {
+            grid-column: 1 / 2;
+            grid-row: 2 / 3;
+            display: grid;
+            grid-template-columns: 1.15fr 0.9fr 1.15fr;
+            gap: 8px;
         }
-        .reset-btn:hover { background: #115e59; }
+        .profile-body {
+            padding: 10px 12px; font-size: 11px; line-height: 1.5; color: #cbd5e1;
+            overflow-y: auto;
+        }
+        .chart-wrap {
+            flex: 1; position: relative; padding: 6px 10px; min-height: 0;
+        }
 
-        /* Kartu Metadata Ringkas */
-        .meta-card {
-            background: #f0fdf9;
-            border: 1px solid #ccfbf1;
-            border-radius: 10px;
-            padding: 11px 13px;
-            margin-top: 12px;
-            font-size: 11px;
-            line-height: 1.5;
-            color: #0f172a;
-        }
-        .meta-card-title { font-weight: 700; margin: 0 0 5px 0; font-size: 11.5px; }
-        .meta-card ul { margin: 0; padding-left: 16px; }
-        .meta-card li { margin-bottom: 3px; }
-
-        .meta-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-left: 3px solid #0f766e;
-            border-radius: 8px;
-            padding: 10px;
-            margin-bottom: 10px;
-            font-size: 11px;
-        }
-        .meta-box h4 { margin: 0 0 6px 0; color: #0f766e; font-size: 12px; }
-        .meta-box table { width: 100%; border-collapse: collapse; }
-        .meta-box td { padding: 2.5px 0; border-bottom: 1px dashed #e2e8f0; vertical-align: top; }
-        .meta-box td:first-child { width: 42%; font-weight: 600; color: #475569; }
-        .arch-arrow { text-align: center; color: #0f766e; font-size: 13px; margin: 2px 0; font-weight: bold; }
+        /* Simbol Legenda */
+        .sym-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 4px; }
+        .sym-line { width: 14px; height: 3px; background: #eab308; display: inline-block; margin-right: 4px; vertical-align: middle; }
+        .sym-poly { width: 12px; height: 9px; border: 1.5px solid #ef4444; background: rgba(239,68,68,0.2); display: inline-block; margin-right: 4px; vertical-align: middle; }
     </style>
 </head>
 <body>
 
-<div id="map"></div>
-
-<div class="floating-topbar">
-    <span class="topbar-pill">MITIGASI TSUNAMI</span>
-    <div class="topbar-title">
-        <h1>SIPETA Jalur Evakuasi Tsunami — Pesisir Teluk Lampung</h1>
-        <p>Sistem Informasi Geografis Kebencanaan Provinsi Lampung • Waymuli, Kalianda</p>
+<!-- HEADER ATAS -->
+<div class="topbar">
+    <div class="topbar-left">
+        <div class="logo-circle">SIG</div>
+        <div class="topbar-title">
+            <h1>DASHBOARD JALUR EVAKUASI TSUNAMI DESA WAYMULI</h1>
+            <p>Kecamatan Kalianda, Kabupaten Lampung Selatan • Pesisir Teluk Lampung</p>
+        </div>
+    </div>
+    <div class="topbar-right">
+        <button class="bm-pill active" onclick="setBasemap('satelit', this)">Esri Satelit</button>
+        <button class="bm-pill" onclick="setBasemap('street', this)">Google Jalan</button>
+        <button class="bm-pill" onclick="setBasemap('dark', this)">Mode Gelap</button>
     </div>
 </div>
 
-<!-- Tombol Home & Street View tepat di bawah tombol + - -->
-<div class="map-tools">
-    <button class="tool-btn" title="Home — Fokus ke Semua Data" onclick="resetView()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10.5L12 3l9 7.5"></path>
-            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
-            <path d="M9 21v-7h6v7"></path>
-        </svg>
-    </button>
-    <button class="tool-btn" title="Street View — Lihat Kondisi Lapangan" onclick="openStreetView()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="5.5" r="2.5"></circle>
-            <path d="M12 10v5"></path>
-            <path d="M8.5 12h7"></path>
-            <path d="M10 21l2-6 2 6"></path>
-        </svg>
-    </button>
-</div>
-
-<div class="basemap-floating">
-    <button class="bm-btn active" onclick="setBasemap('street', this)">Peta Jalan</button>
-    <button class="bm-btn" onclick="setBasemap('satelit', this)">Google Satelit</button>
-</div>
-
-<div class="floating-panel">
-    <div class="panel-nav">
-        <button class="nav-pill active" onclick="switchTab('tab-peta', this)">Layer &amp; Unduh</button>
-        <button class="nav-pill" onclick="switchTab('tab-meta', this)">Metadata</button>
-        <button class="nav-pill" onclick="switchTab('tab-ars', this)">Arsitektur</button>
+<!-- GRID UTAMA -->
+<div class="dashboard-grid">
+    <!-- PETA -->
+    <div class="panel map-panel">
+        <div id="map"></div>
+        <div class="map-tools">
+            <button class="tool-btn" title="Home — Fokus Semua Data" onclick="resetView()">🏠</button>
+            <button class="tool-btn" title="Buka Google Street View" onclick="openStreetView()">🧍</button>
+        </div>
     </div>
 
-    <div class="panel-body">
-        <!-- TAB 1: LAYER & UNDUH -->
-        <div id="tab-peta" class="tab-pane active">
-            <button class="reset-btn" onclick="resetView()">Fokus ke Semua Data Waymuli</button>
-
-            <p class="group-label">Layer &amp; Legenda (Atas → Bawah)</p>
-
-            <div class="layer-item">
-                <div class="layer-top">
-                    <div class="layer-left">
-                        <input type="checkbox" id="chk-titik" checked onchange="toggleLayer('titik', this.checked)">
-                        <span class="legend-point"></span>
-                        <span onclick="zoomToLayer('titik')">Titik Evakuasi (Point)</span>
-                    </div>
-                    <button class="dl-btn" onclick="zoomToLayer('titik')">Fokus</button>
-                </div>
+    <!-- SIDEBAR KANAN -->
+    <div class="right-col">
+        <!-- KPI Cards -->
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <div class="kpi-label">Titik Evakuasi</div>
+                <div class="kpi-value kpi-accent" id="kpi-titik">-</div>
             </div>
-
-            <div class="layer-item">
-                <div class="layer-top">
-                    <div class="layer-left">
-                        <input type="checkbox" id="chk-jalur" checked onchange="toggleLayer('jalur', this.checked)">
-                        <span class="legend-line"></span>
-                        <span onclick="zoomToLayer('jalur')">Jalur Evakuasi (Line)</span>
-                    </div>
-                    <button class="dl-btn" onclick="zoomToLayer('jalur')">Fokus</button>
-                </div>
-            </div>
-
-            <div class="layer-item">
-                <div class="layer-top">
-                    <div class="layer-left">
-                        <input type="checkbox" id="chk-admin" checked onchange="toggleLayer('admin', this.checked)">
-                        <span class="legend-admin"></span>
-                        <span onclick="zoomToLayer('admin')">Administrasi Desa</span>
-                    </div>
-                    <button class="dl-btn" onclick="zoomToLayer('admin')">Fokus</button>
-                </div>
-            </div>
-
-            <p class="group-label" style="margin-top:14px;">Unduh Data Spasial</p>
-
-            <div class="dl-card">
-                <span class="dl-name">Titik Evakuasi</span>
-                <div style="display:flex; gap:4px;">
-                    <a class="dl-btn" href="./Titik_Evakuasi.geojson" download>GeoJSON</a>
-                    <button class="dl-btn" onclick="downloadCSV('titik')">CSV</button>
-                </div>
-            </div>
-
-            <div class="dl-card">
-                <span class="dl-name">Jalur Evakuasi</span>
-                <div style="display:flex; gap:4px;">
-                    <a class="dl-btn" href="./jalur_evakuasi.geojson" download>GeoJSON</a>
-                    <button class="dl-btn" onclick="downloadCSV('jalur')">CSV</button>
-                </div>
-            </div>
-
-            <div class="dl-card">
-                <span class="dl-name">Administrasi Desa</span>
-                <div style="display:flex; gap:4px;">
-                    <a class="dl-btn" href="./administrasi.geojson" download>GeoJSON</a>
-                    <button class="dl-btn" onclick="downloadCSV('admin')">CSV</button>
-                </div>
-            </div>
-
-            <div class="meta-card">
-                <p class="meta-card-title">Metadata Ringkas &amp; Atribusi Data:</p>
-                <ul>
-                    <li><strong>Cakupan:</strong> Desa Waymuli, Kec. Kalianda, Lampung Selatan</li>
-                    <li><strong>CRS / Datum:</strong> EPSG:4326 (WGS 84) | Skala 1:10.000</li>
-                    <li><strong>Sumber &amp; Tahun:</strong> BIG / BPBD Lampung (2025–2026)</li>
-                    <li><strong>Lisensi:</strong> Terbuka untuk Pendidikan &amp; Riset (CC BY 4.0)</li>
-                    <li><strong>Tip Inspeksi:</strong> Klik langsung objek pada peta untuk membuka kartu atribut spasial.</li>
-                </ul>
+            <div class="kpi-card">
+                <div class="kpi-label">Jalur Evakuasi</div>
+                <div class="kpi-value" id="kpi-jalur">-</div>
             </div>
         </div>
 
-        <!-- TAB 2: METADATA -->
-        <div id="tab-meta" class="tab-pane">
-            <p class="group-label">Metadata 3 Layer Utama</p>
-            <div class="meta-box">
-                <h4>1. Titik Evakuasi (Titik_Evakuasi.geojson)</h4>
-                <table>
-                    <tr><td>Geometri</td><td>Point (Paling Atas)</td></tr>
-                    <tr><td>Tahun Akuisisi</td><td>2025–2026</td></tr>
-                    <tr><td>Skala / Resolusi</td><td>1 : 10.000</td></tr>
-                    <tr><td>Koordinat (CRS)</td><td>WGS 84 (EPSG:4326)</td></tr>
-                    <tr><td>Sumber Data</td><td>BPBD Prov. Lampung / Survei</td></tr>
-                    <tr><td>Publikasi Web</td><td>GeoJSON (GitHub Pages)</td></tr>
-                </table>
+        <!-- KONTROL LAYER & UNDUH -->
+        <div class="panel">
+            <div class="panel-header">Filter Layer &amp; Unduh Data</div>
+            <table class="mini-table">
+                <thead>
+                    <tr>
+                        <th>Layer (Atas → Bawah)</th>
+                        <th style="text-align:right;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <input type="checkbox" id="chk-titik" checked onchange="toggleLayer('titik', this.checked)">
+                            <span class="sym-dot"></span> Titik Evakuasi
+                        </td>
+                        <td style="text-align:right;">
+                            <button class="mini-btn" onclick="zoomToLayer('titik')">Fokus</button>
+                            <a class="mini-btn" href="./TitikEvakuasi.geojson" download>JSON</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" id="chk-jalur" checked onchange="toggleLayer('jalur', this.checked)">
+                            <span class="sym-line"></span> Jalur Evakuasi
+                        </td>
+                        <td style="text-align:right;">
+                            <button class="mini-btn" onclick="zoomToLayer('jalur')">Fokus</button>
+                            <a class="mini-btn" href="./jalur_evakuasi.geojson" download>JSON</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" id="chk-admin" checked onchange="toggleLayer('admin', this.checked)">
+                            <span class="sym-poly"></span> Administrasi
+                        </td>
+                        <td style="text-align:right;">
+                            <button class="mini-btn" onclick="zoomToLayer('admin')">Fokus</button>
+                            <a class="mini-btn" href="./administrasi.geojson" download>JSON</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- METADATA RINGKAS -->
+        <div class="panel">
+            <div class="panel-header">Metadata Data Spasial</div>
+            <table class="mini-table">
+                <tr><td style="color:#38bdf8; width:40%;">Cakupan</td><td>Waymuli, Kalianda</td></tr>
+                <tr><td style="color:#38bdf8;">CRS / Datum</td><td>EPSG:4326 (WGS 84)</td></tr>
+                <tr><td style="color:#38bdf8;">Sumber Data</td><td>BIG / BPBD Lampung</td></tr>
+                <tr><td style="color:#38bdf8;">Tahun</td><td>2025–2026</td></tr>
+                <tr><td style="color:#38bdf8;">Format Web</td><td>GeoJSON (GitHub Pages)</td></tr>
+            </table>
+        </div>
+
+        <!-- GRAFIK KANAN BAWAH -->
+        <div class="panel" style="flex:1; min-height:180px;">
+            <div class="panel-header">Jumlah Fitur per Layer</div>
+            <div class="chart-wrap">
+                <canvas id="barRight"></canvas>
             </div>
-            <div class="meta-box">
-                <h4>2. Jalur Evakuasi (jalur_evakuasi.geojson)</h4>
-                <table>
-                    <tr><td>Geometri</td><td>LineString (Tengah)</td></tr>
-                    <tr><td>Tahun Akuisisi</td><td>2025–2026</td></tr>
-                    <tr><td>Skala / Resolusi</td><td>1 : 10.000</td></tr>
-                    <tr><td>Koordinat (CRS)</td><td>WGS 84 (EPSG:4326)</td></tr>
-                    <tr><td>Sumber Data</td><td>BPBD Prov. Lampung / Olahan</td></tr>
-                    <tr><td>Publikasi Web</td><td>GeoJSON (GitHub Pages)</td></tr>
-                </table>
-            </div>
-            <div class="meta-box">
-                <h4>3. Administrasi Desa (administrasi.geojson)</h4>
-                <table>
-                    <tr><td>Geometri</td><td>Polygon (Paling Bawah)</td></tr>
-                    <tr><td>Tahun Akuisisi</td><td>2024–2025</td></tr>
-                    <tr><td>Skala / Resolusi</td><td>1 : 25.000</td></tr>
-                    <tr><td>Koordinat (CRS)</td><td>WGS 84 (EPSG:4326)</td></tr>
-                    <tr><td>Sumber Data</td><td>BIG / Ina-Geoportal</td></tr>
-                    <tr><td>Publikasi Web</td><td>GeoJSON (GitHub Pages)</td></tr>
-                </table>
+        </div>
+    </div>
+
+    <!-- BARIS BAWAH -->
+    <div class="bottom-row">
+        <!-- Profil Desa -->
+        <div class="panel">
+            <div class="panel-header">Profil Desa Waymuli</div>
+            <div class="profile-body">
+                <strong>Desa Waymuli</strong> terletak di Kecamatan Kalianda, Kabupaten Lampung Selatan, di pesisir Teluk Lampung. WebGIS ini menyajikan jalur evakuasi tsunami, titik kumpul aman, dan batas administrasi desa untuk mendukung kesiapsiagaan bencana.<br><br>
+                <strong>Tip:</strong> Klik objek pada peta untuk melihat atribut detail.
             </div>
         </div>
 
-        <!-- TAB 3: ARSITEKTUR -->
-        <div id="tab-ars" class="tab-pane">
-            <p class="group-label">Arsitektur Sistem WebGIS</p>
-            <div class="meta-box">
-                <h4>1. Data Tier (Basis Data Spasial)</h4>
-                Data vektor disimpan dalam format <strong>GeoPackage (.gpkg)</strong> dan dikonversi ke <code>EPSG:4326 (WGS 84)</code> menggunakan QGIS.
+        <!-- Grafik Donat -->
+        <div class="panel">
+            <div class="panel-header">Komposisi Layer</div>
+            <div class="chart-wrap">
+                <canvas id="pieChart"></canvas>
             </div>
-            <div class="arch-arrow">▼</div>
-            <div class="meta-box">
-                <h4>2. Server Tier (GitHub Pages)</h4>
-                Diolah &amp; dipublikasikan melalui <strong>GeoJSON</strong> agar dapat diakses publik secara statis melalui <strong>GitHub Pages</strong> tanpa ketergantungan server lokal.
-            </div>
-            <div class="arch-arrow">▼</div>
-            <div class="meta-box">
-                <h4>3. Client Tier (Web Browser)</h4>
-                Dibangun dengan <strong>HTML5, CSS3, JavaScript &amp; Leaflet.js</strong> dengan antarmuka <em>floating dashboard</em> untuk peta interaktif, ganti basemap, fokus layer, pop-up atribut, dan unduhan data.
+        </div>
+
+        <!-- Grafik Batang Bawah -->
+        <div class="panel">
+            <div class="panel-header">Ringkasan Spasial</div>
+            <div class="chart-wrap">
+                <canvas id="barBottom"></canvas>
             </div>
         </div>
     </div>
@@ -447,33 +293,34 @@
 <script>
     var defaultCenter = [-5.81, 105.62];
     var defaultZoom = 13;
-    var map = L.map('map', { zoomControl: true }).setView(defaultCenter, defaultZoom);
+    var map = L.map('map').setView(defaultCenter, defaultZoom);
 
-    // Kunci urutan layer: Administrasi (400 - bawah) < Jalur (500 - tengah) < Titik (650 - atas)
+    // Kunci urutan layer: Administrasi (bawah) < Jalur (tengah) < Titik (atas)
     map.createPane('paneAdmin'); map.getPane('paneAdmin').style.zIndex = 400;
     map.createPane('paneJalur'); map.getPane('paneJalur').style.zIndex = 500;
     map.createPane('paneTitik'); map.getPane('paneTitik').style.zIndex = 650;
 
     var baseLayers = {
+        satelit: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri' }),
         street: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { attribution: '&copy; Google Maps' }),
-        satelit: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { attribution: '&copy; Google Satellite' })
+        dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; CARTO' })
     };
-    var currentBase = baseLayers.street.addTo(map);
+    var currentBase = baseLayers.satelit.addTo(map);
 
     function setBasemap(type, btn) {
         map.removeLayer(currentBase);
         currentBase = baseLayers[type].addTo(map);
         currentBase.bringToBack();
-        document.querySelectorAll('.bm-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.bm-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
     }
 
     var layers = {};
-    var rawData = {};
+    var counts = { admin: 0, jalur: 0, titik: 0 };
     var dataBounds = L.latLngBounds();
 
     function buatPopup(props, judul) {
-        var html = '<div style="max-width:260px; max-height:200px; overflow:auto; font-size:12px;">';
+        var html = '<div style="max-width:250px; max-height:200px; overflow:auto; font-size:12px; color:#0f172a;">';
         html += '<strong style="color:#0f766e; display:block; margin-bottom:6px;">' + judul + '</strong>';
         html += '<table style="width:100%; border-collapse:collapse;">';
         for (var k in props) {
@@ -484,6 +331,20 @@
         return html + '</table></div>';
     }
 
+    function updateCharts() {
+        document.getElementById('kpi-titik').textContent = counts.titik;
+        document.getElementById('kpi-jalur').textContent = counts.jalur;
+
+        pieChart.data.datasets[0].data = [counts.titik, counts.jalur, counts.admin];
+        pieChart.update();
+
+        barRight.data.datasets[0].data = [counts.titik, counts.jalur, counts.admin];
+        barRight.update();
+
+        barBottom.data.datasets[0].data = [counts.titik, counts.jalur, counts.admin];
+        barBottom.update();
+    }
+
     function muatLayer(key, file, judul, paneName, styleObj) {
         fetch(file)
             .then(res => {
@@ -491,31 +352,72 @@
                 return res.json();
             })
             .then(data => {
-                rawData[key] = data;
+                counts[key] = data.features ? data.features.length : 0;
                 layers[key] = L.geoJSON(data, {
                     pane: paneName,
                     style: styleObj,
                     pointToLayer: (f, latlng) => L.circleMarker(latlng, {
-                        pane: paneName, radius: 7, fillColor: '#16a34a', color: '#ffffff', weight: 2, fillOpacity: 1
+                        pane: paneName, radius: 7, fillColor: '#22c55e', color: '#fff', weight: 2, fillOpacity: 1
                     }),
                     onEachFeature: (f, layer) => layer.bindPopup(buatPopup(f.properties, judul))
                 }).addTo(map);
 
                 if (layers[key].getBounds().isValid()) {
                     dataBounds.extend(layers[key].getBounds());
-                    map.fitBounds(dataBounds, { padding: [50, 50] });
+                    map.fitBounds(dataBounds, { padding: [30, 30] });
                 }
+                updateCharts();
             })
             .catch(err => console.log('Gagal memuat ' + file + ':', err));
     }
 
-    muatLayer('admin', './administrasi.geojson', 'Administrasi Desa', 'paneAdmin', { color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.08 });
-    muatLayer('jalur', './jalur_evakuasi.geojson', 'Jalur Evakuasi', 'paneJalur', { color: '#eab308', weight: 4 });
-    muatLayer('titik', './Titik_Evakuasi.geojson', 'Titik Evakuasi', 'paneTitik', null);
+    // Inisialisasi Grafik Chart.js (Mode Gelap)
+    Chart.defaults.color = '#cbd5e1';
+    Chart.defaults.font.size = 10;
+
+    var pieChart = new Chart(document.getElementById('pieChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Titik', 'Jalur', 'Admin'],
+            datasets: [{ data: [0, 0, 0], backgroundColor: ['#22c55e', '#f59e0b', '#38bdf8'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+    });
+
+    var barRight = new Chart(document.getElementById('barRight'), {
+        type: 'bar',
+        data: {
+            labels: ['Titik Evak', 'Jalur Evak', 'Admin'],
+            datasets: [{ label: 'Jumlah', data: [0, 0, 0], backgroundColor: ['#f59e0b', '#38bdf8', '#22c55e'] }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, grid: { color: '#334155' } }, x: { grid: { display: false } } }
+        }
+    });
+
+    var barBottom = new Chart(document.getElementById('barBottom'), {
+        type: 'bar',
+        data: {
+            labels: ['Titik Evakuasi', 'Jalur Evakuasi', 'Administrasi'],
+            datasets: [{ label: 'Total Fitur', data: [0, 0, 0], backgroundColor: ['#f59e0b', '#eab308', '#0ea5e9'] }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, grid: { color: '#334155' } }, x: { grid: { display: false } } }
+        }
+    });
+
+    // Muat 3 Layer (nama file TitikEvakuasi.geojson sudah sesuai revisi terbaru)
+    muatLayer('admin', './administrasi.geojson', 'Administrasi Desa', 'paneAdmin', { color: '#ef4444', weight: 2, fillColor: '#ef4444', fillOpacity: 0.12 });
+    muatLayer('jalur', './jalur_evakuasi.geojson', 'Jalur Evakuasi', 'paneJalur', { color: '#facc15', weight: 4 });
+    muatLayer('titik', './TitikEvakuasi.geojson', 'Titik Evakuasi', 'paneTitik', null);
 
     function toggleLayer(key, checked) {
         if (!layers[key]) return;
-        if (checked) { map.addLayer(layers[key]); } else { map.removeLayer(layers[key]); }
+        if (checked) map.addLayer(layers[key]); else map.removeLayer(layers[key]);
     }
 
     function zoomToLayer(key) {
@@ -525,40 +427,18 @@
             document.getElementById('chk-' + key).checked = true;
         }
         if (layers[key].getBounds().isValid()) {
-            map.fitBounds(layers[key].getBounds(), { padding: [50, 50], maxZoom: 16 });
+            map.fitBounds(layers[key].getBounds(), { padding: [30, 30], maxZoom: 16 });
         }
     }
 
     function resetView() {
-        if (dataBounds.isValid()) { map.fitBounds(dataBounds, { padding: [50, 50] }); }
-        else { map.setView(defaultCenter, defaultZoom); }
+        if (dataBounds.isValid()) map.fitBounds(dataBounds, { padding: [30, 30] });
+        else map.setView(defaultCenter, defaultZoom);
     }
 
     function openStreetView() {
         var c = map.getCenter();
         window.open('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + c.lat + ',' + c.lng, '_blank');
-    }
-
-    function switchTab(tabId, btn) {
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        btn.classList.add('active');
-    }
-
-    function downloadCSV(key) {
-        var data = rawData[key];
-        if (!data || !data.features || !data.features.length) return;
-        var keys = Object.keys(data.features[0].properties);
-        var csv = keys.join(',') + '\n';
-        data.features.forEach(f => {
-            csv += keys.map(k => '"' + String(f.properties[k] ?? '').replace(/"/g, '""') + '"').join(',') + '\n';
-        });
-        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = key + '.csv';
-        a.click();
     }
 </script>
 </body>
