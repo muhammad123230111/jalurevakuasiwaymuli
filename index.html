@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIPETA TSUNAMI — Pesisir Teluk Lampung</title>
+    <title>SIPETA TSUNAMI — Pesisir Teluk Lampung (Waymuli, Kalianda)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
@@ -241,7 +241,7 @@
     <div class="panel-body">
         <!-- TAB 1: LAYER & UNDUH -->
         <div id="tab-peta" class="tab-pane active">
-            <button class="reset-btn" onclick="resetView()">Fokus ke Semua Data Kalianda</button>
+            <button class="reset-btn" onclick="resetView()">Fokus ke Semua Data</button>
 
             <p class="group-label">Layer &amp; Legenda (Klik untuk Fokus)</p>
 
@@ -283,7 +283,7 @@
             <div class="dl-card">
                 <span class="dl-name">Administrasi Desa</span>
                 <div style="display:flex; gap:4px;">
-                    <a class="dl-btn" href="./administrasi_desa.geojson" download>GeoJSON</a>
+                    <a class="dl-btn" href="./administrasi.geojson" download>GeoJSON</a>
                     <button class="dl-btn" onclick="downloadCSV('admin')">CSV</button>
                 </div>
             </div>
@@ -313,7 +313,7 @@
         <div id="tab-meta" class="tab-pane">
             <p class="group-label">Metadata 3 Layer Utama</p>
             <div class="meta-box">
-                <h4>1. Administrasi Desa (administrasi_desa)</h4>
+                <h4>1. Administrasi Desa (administrasi.geojson)</h4>
                 <table>
                     <tr><td>Geometri</td><td>Polygon</td></tr>
                     <tr><td>Tahun Akuisisi</td><td>2024 / 2025</td></tr>
@@ -325,7 +325,7 @@
                 </table>
             </div>
             <div class="meta-box">
-                <h4>2. Jalur Evakuasi (jalur_evakuasi)</h4>
+                <h4>2. Jalur Evakuasi (jalur_evakuasi.geojson)</h4>
                 <table>
                     <tr><td>Geometri</td><td>LineString</td></tr>
                     <tr><td>Tahun Akuisisi</td><td>2025</td></tr>
@@ -337,7 +337,7 @@
                 </table>
             </div>
             <div class="meta-box">
-                <h4>3. Titik Evakuasi (titik_evakuasi)</h4>
+                <h4>3. Titik Evakuasi (titik_evakuasi.geojson)</h4>
                 <table>
                     <tr><td>Geometri</td><td>Point</td></tr>
                     <tr><td>Tahun Akuisisi</td><td>2025</td></tr>
@@ -431,8 +431,8 @@
             .catch(err => console.log('Gagal memuat ' + file + ':', err));
     }
 
-    // Muat 3 layer GeoJSON utama (pastikan nama file sama persis di GitHub)
-    muatLayer('admin', './administrasi_desa.geojson', 'Administrasi Desa', { color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.08 });
+    // Disesuaikan PERSIS dengan nama file di GitHub kamu
+    muatLayer('admin', './administrasi.geojson', 'Administrasi Desa', { color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.08 });
     muatLayer('jalur', './jalur_evakuasi.geojson', 'Jalur Evakuasi', { color: '#eab308', weight: 4 });
     muatLayer('titik', './titik_evakuasi.geojson', 'Titik Evakuasi');
 
