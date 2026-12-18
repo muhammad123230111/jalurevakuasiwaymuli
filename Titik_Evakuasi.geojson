@@ -1,0 +1,14 @@
+{
+"type": "FeatureCollection",
+"name": "Titik_Evakuasi",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"xy_coordinate_resolution": 1e-15,
+"features": [
+{ "type": "Feature", "properties": { "Id": 0, "Jumlah_Pen": 30.0 }, "geometry": { "type": "Point", "coordinates": [ 105.622025343000104, -5.832686161999966 ] } },
+{ "type": "Feature", "properties": { "Id": 0, "Jumlah_Pen": 50.0 }, "geometry": { "type": "Point", "coordinates": [ 105.627084680000081, -5.83254536299995 ] } },
+{ "type": "Feature", "properties": { "Id": 0, "Jumlah_Pen": 25.0 }, "geometry": { "type": "Point", "coordinates": [ 105.633534068000102, -5.835275441999948 ] } },
+{ "type": "Feature", "properties": { "Id": 0, "Jumlah_Pen": 70.0 }, "geometry": { "type": "Point", "coordinates": [ 105.635157440000086, -5.834660556999954 ] } },
+{ "type": "Feature", "properties": { "Id": 0, "Jumlah_Pen": 60.0 }, "geometry": { "type": "Point", "coordinates": [ 105.63598910400006, -5.834485123999977 ] } },
+{ "type": "Feature", "properties": { "Id": 0, "Jumlah_Pen": 40.0 }, "geometry": { "type": "Point", "coordinates": [ 105.635823970000075, -5.834939046999976 ] } }
+]
+}
