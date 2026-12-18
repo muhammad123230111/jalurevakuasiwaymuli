@@ -221,7 +221,7 @@
     <span class="topbar-pill">MITIGASI TSUNAMI</span>
     <div class="topbar-title">
         <h1>SIPETA Jalur Evakuasi Tsunami — Pesisir Teluk Lampung</h1>
-        <p>Sistem Informasi Geografis Kebencanaan Provinsi Lampung • Kalianda</p>
+        <p>Sistem Informasi Geografis Kebencanaan Provinsi Lampung • Waymuli, Kalianda</p>
     </div>
 </div>
 
@@ -241,7 +241,7 @@
     <div class="panel-body">
         <!-- TAB 1: LAYER & UNDUH -->
         <div id="tab-peta" class="tab-pane active">
-            <button class="reset-btn" onclick="resetView()">Fokus ke Semua Data</button>
+            <button class="reset-btn" onclick="resetView()">Fokus ke Semua Data Waymuli</button>
 
             <p class="group-label">Layer &amp; Legenda (Klik untuk Fokus)</p>
 
@@ -299,7 +299,7 @@
             <div class="dl-card">
                 <span class="dl-name">Titik Evakuasi</span>
                 <div style="display:flex; gap:4px;">
-                    <a class="dl-btn" href="./titik_evakuasi.geojson" download>GeoJSON</a>
+                    <a class="dl-btn" href="./tiitik_evakuasi.geojson" download>GeoJSON</a>
                     <button class="dl-btn" onclick="downloadCSV('titik')">CSV</button>
                 </div>
             </div>
@@ -337,7 +337,7 @@
                 </table>
             </div>
             <div class="meta-box">
-                <h4>3. Titik Evakuasi (titik_evakuasi.geojson)</h4>
+                <h4>3. Titik Evakuasi (tiitik_evakuasi.geojson)</h4>
                 <table>
                     <tr><td>Geometri</td><td>Point</td></tr>
                     <tr><td>Tahun Akuisisi</td><td>2025</td></tr>
@@ -355,12 +355,12 @@
             <p class="group-label">Arsitektur Sistem WebGIS</p>
             <div class="meta-box">
                 <h4>1. Data Tier (Basis Data Spasial)</h4>
-                Data vektor disimpan dalam format <strong>GeoPackage (.gpkg)</strong> dengan sistem koordinat <code>EPSG:4326</code> (memuat geometri &amp; tabel atribut) menggunakan QGIS.
+                Data vektor disimpan dalam format <strong>GeoPackage (.gpkg)</strong> dan dikonversi ke <code>EPSG:4326 (WGS 84)</code> menggunakan QGIS.
             </div>
             <div class="arch-arrow">▼</div>
             <div class="meta-box">
                 <h4>2. Server Tier (GeoServer → GitHub Pages)</h4>
-                Diolah &amp; dipublikasikan secara lokal melalui <strong>GeoServer (WMS/WFS)</strong>, lalu diekspor ke <strong>GeoJSON</strong> agar dapat diakses publik melalui <strong>GitHub Pages</strong> tanpa ketergantungan server lokal.
+                Diolah &amp; dipublikasikan melalui <strong>GeoJSON</strong> agar dapat diakses publik secara statis melalui <strong>GitHub Pages</strong> tanpa ketergantungan server lokal.
             </div>
             <div class="arch-arrow">▼</div>
             <div class="meta-box">
@@ -372,8 +372,8 @@
 </div>
 
 <script>
-    var defaultCenter = [-5.73, 105.60];
-    var defaultZoom = 12;
+    var defaultCenter = [-5.81, 105.62];
+    var defaultZoom = 13;
     var map = L.map('map', { zoomControl: true }).setView(defaultCenter, defaultZoom);
 
     var baseLayers = {
@@ -431,10 +431,10 @@
             .catch(err => console.log('Gagal memuat ' + file + ':', err));
     }
 
-    // Disesuaikan PERSIS dengan nama file di GitHub kamu
+    // Disesuaikan PERSIS dengan nama file di folder GeoJson_QGIS kamu
     muatLayer('admin', './administrasi.geojson', 'Administrasi Desa', { color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.08 });
     muatLayer('jalur', './jalur_evakuasi.geojson', 'Jalur Evakuasi', { color: '#eab308', weight: 4 });
-    muatLayer('titik', './titik_evakuasi.geojson', 'Titik Evakuasi');
+    muatLayer('titik', './tiitik_evakuasi.geojson', 'Titik Evakuasi');
 
     function toggleLayer(key, checked) {
         var layer = layers[key];
@@ -450,7 +450,7 @@
             document.getElementById('chk-' + key).checked = true;
         }
         if (layer.getBounds && layer.getBounds().isValid()) {
-            map.fitBounds(layer.getBounds(), { padding: [50, 50], maxZoom: 15 });
+            map.fitBounds(layer.getBounds(), { padding: [50, 50], maxZoom: 16 });
         }
     }
 
