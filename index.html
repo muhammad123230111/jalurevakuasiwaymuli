@@ -12,18 +12,20 @@
 
         #map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 
+        /* Topbar Glass */
         .floating-topbar {
             position: absolute;
             top: 14px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 1000;
-            background: rgba(15, 118, 110, 0.94);
-            backdrop-filter: blur(8px);
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.96), rgba(13, 148, 136, 0.94));
+            backdrop-filter: blur(10px);
             color: #ffffff;
             padding: 10px 22px;
             border-radius: 50px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             display: flex;
             align-items: center;
             gap: 14px;
@@ -34,55 +36,74 @@
             color: #0f172a;
             font-size: 10px;
             font-weight: 800;
-            padding: 3px 9px;
+            padding: 4px 10px;
             border-radius: 20px;
             letter-spacing: 0.6px;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
         }
         .topbar-title h1 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.2px; }
         .topbar-title p { margin: 0; font-size: 10.5px; color: #ccfbf1; }
 
-        /* Floating toolbar kiri (Home, Ukur Jarak, Street View) */
+        /* Floating Toolbar Kiri: Home, Penggaris, Orang (Street View) */
         .map-tools {
             position: absolute;
             top: 90px;
             left: 12px;
             z-index: 1000;
-            background: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
             border: 1px solid #e2e8f0;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
         .tool-btn {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border: none;
-            background: #ffffff;
+            background: transparent;
             border-bottom: 1px solid #e2e8f0;
-            font-size: 16px;
+            color: #0f766e;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.15s;
+            transition: all 0.18s;
         }
         .tool-btn:last-child { border-bottom: none; }
-        .tool-btn:hover { background: #f0fdfa; }
-        .tool-btn.active { background: #ccfbf1; box-shadow: inset 0 0 0 2px #0f766e; }
+        .tool-btn:hover { background: #f0fdfa; color: #0d9488; }
+        .tool-btn.active { background: #0f766e; color: #ffffff; }
+        .tool-btn svg { width: 19px; height: 19px; }
 
+        /* Banner Ukur Jarak */
+        .measure-banner {
+            display: none;
+            position: absolute;
+            top: 90px;
+            left: 58px;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.92);
+            color: #ffffff;
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 11.5px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Floating Panel Kanan */
         .floating-panel {
             position: absolute;
             top: 78px;
             right: 16px;
             bottom: 24px;
-            width: 350px;
+            width: 356px;
             z-index: 1000;
             background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
             border: 1px solid rgba(226, 232, 240, 0.9);
             display: flex;
             flex-direction: column;
@@ -100,7 +121,7 @@
             flex: 1;
             border: none;
             background: transparent;
-            padding: 7px 6px;
+            padding: 8px 6px;
             border-radius: 10px;
             font-size: 11.5px;
             font-weight: 600;
@@ -111,7 +132,7 @@
         .nav-pill.active {
             background: #0f766e;
             color: #ffffff;
-            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.3);
+            box-shadow: 0 3px 8px rgba(15, 118, 110, 0.32);
         }
 
         .panel-body {
@@ -128,7 +149,7 @@
             font-size: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.8px;
             color: #0f766e;
             margin: 0 0 8px 0;
         }
@@ -139,9 +160,9 @@
             border-radius: 12px;
             padding: 9px 11px;
             margin-bottom: 8px;
-            transition: border-color 0.2s;
+            transition: all 0.2s;
         }
-        .layer-item:hover { border-color: #14b8a6; }
+        .layer-item:hover { border-color: #14b8a6; box-shadow: 0 2px 8px rgba(20, 184, 166, 0.12); }
         .layer-top {
             display: flex;
             align-items: center;
@@ -153,15 +174,15 @@
         .layer-left {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
             cursor: pointer;
         }
         .layer-top input[type="checkbox"] { accent-color: #0f766e; width: 15px; height: 15px; cursor: pointer; }
 
         /* Ikon Legenda */
-        .legend-admin { width: 18px; height: 12px; background: rgba(220, 38, 38, 0.1); border: 2px solid #dc2626; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+        .legend-point { width: 13px; height: 13px; background: #16a34a; border: 2px solid #ffffff; box-shadow: 0 0 0 1.5px #16a34a; border-radius: 50%; display: inline-block; flex-shrink: 0; }
         .legend-line { width: 18px; height: 4px; background: #eab308; border: 1px solid #a16207; border-radius: 2px; display: inline-block; flex-shrink: 0; }
-        .legend-point { width: 12px; height: 12px; background: #16a34a; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #16a34a; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+        .legend-admin { width: 18px; height: 12px; background: rgba(220, 38, 38, 0.12); border: 2px solid #dc2626; border-radius: 2px; display: inline-block; flex-shrink: 0; }
 
         .dl-card {
             display: flex;
@@ -178,7 +199,7 @@
             text-decoration: none;
             font-size: 10px;
             font-weight: 700;
-            padding: 4px 7px;
+            padding: 4px 8px;
             border-radius: 6px;
             background: #ffffff;
             color: #0f766e;
@@ -188,16 +209,17 @@
         }
         .dl-btn:hover { background: #0f766e; color: #ffffff; border-color: #0f766e; }
 
+        /* Basemap Floating Kiri Bawah (Hanya Peta Jalan & Satelit) */
         .basemap-floating {
             position: absolute;
             bottom: 24px;
             left: 16px;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(8px);
             padding: 6px;
             border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
             display: flex;
             gap: 6px;
             border: 1px solid #e2e8f0;
@@ -205,30 +227,31 @@
         .bm-btn {
             border: none;
             background: transparent;
-            padding: 7px 11px;
+            padding: 7px 14px;
             border-radius: 8px;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 600;
             color: #475569;
             cursor: pointer;
+            transition: all 0.2s;
         }
-        .bm-btn.active { background: #0f766e; color: #fff; }
+        .bm-btn.active { background: #0f766e; color: #fff; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.3); }
 
         .reset-btn {
             width: 100%;
-            padding: 8px;
+            padding: 9px;
             border: none;
             border-radius: 10px;
-            background: #0f766e;
+            background: linear-gradient(135deg, #0f766e, #0d9488);
             color: #fff;
             font-weight: 600;
             font-size: 12px;
             cursor: pointer;
             margin-bottom: 12px;
+            box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
         }
-        .reset-btn:hover { background: #115e59; }
+        .reset-btn:hover { filter: brightness(1.06); }
 
-        /* Kartu Metadata Ringkas & Atribusi Data */
         .meta-summary {
             background: #f0fdfa;
             border: 1px solid #99f6e4;
@@ -236,7 +259,7 @@
             padding: 11px 13px;
             margin-top: 12px;
             font-size: 11px;
-            line-height: 1.5;
+            line-height: 1.55;
             color: #0f172a;
         }
         .meta-summary strong { color: #0f766e; }
@@ -245,28 +268,80 @@
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-left: 3px solid #0f766e;
-            border-radius: 8px;
-            padding: 10px;
+            border-radius: 10px;
+            padding: 10px 12px;
             margin-bottom: 10px;
             font-size: 11px;
         }
         .meta-box h4 { margin: 0 0 6px 0; color: #0f766e; font-size: 12px; }
         .meta-box table { width: 100%; border-collapse: collapse; }
-        .meta-box td { padding: 2.5px 0; border-bottom: 1px dashed #e2e8f0; vertical-align: top; }
+        .meta-box td { padding: 3px 0; border-bottom: 1px dashed #e2e8f0; vertical-align: top; }
         .meta-box td:first-child { width: 42%; font-weight: 600; color: #475569; }
-        .arch-arrow { text-align: center; color: #0f766e; font-size: 13px; margin: 2px 0; font-weight: bold; }
-        
-        .measure-banner {
-            display: none;
+
+        /* Styling Timeline Arsitektur yang Rapi */
+        .arch-timeline {
+            position: relative;
+            padding-left: 26px;
+        }
+        .arch-timeline::before {
+            content: '';
             position: absolute;
-            top: 78px;
-            left: 58px;
-            z-index: 1000;
-            background: rgba(15, 23, 42, 0.9);
-            color: #fff;
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 11.5px;
+            left: 10px;
+            top: 12px;
+            bottom: 12px;
+            width: 2px;
+            background: linear-gradient(to bottom, #0f766e, #14b8a6);
+        }
+        .arch-step {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 11px 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        }
+        .arch-step::before {
+            content: attr(data-step);
+            position: absolute;
+            left: -26px;
+            top: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0f766e;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 3px #ccfbf1;
+        }
+        .arch-step h4 {
+            margin: 0 0 4px 0;
+            font-size: 12px;
+            color: #0f766e;
+        }
+        .arch-step p {
+            margin: 0 0 8px 0;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #475569;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .tech-badge {
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            background: #f0fdfa;
+            color: #0f766e;
+            border: 1px solid #99f6e4;
         }
     </style>
 </head>
@@ -282,25 +357,49 @@
     </div>
 </div>
 
-<!-- Toolbar Kiri (Home, Penggaris, Street View) -->
+<!-- Toolbar Kiri (Home, Penggaris, Orang/Street View) -->
 <div class="map-tools">
-    <button class="tool-btn" title="Fokus ke Semua Data" onclick="resetView()">🏠</button>
-    <button class="tool-btn" id="btn-measure" title="Ukur Jarak di Peta" onclick="toggleMeasure()">📏</button>
-    <button class="tool-btn" id="btn-street" title="Buka Google Street View di Tengah Peta" onclick="openStreetView()">🧍</button>
+    <button class="tool-btn" title="Home — Fokus ke Semua Data" onclick="resetView()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 21v-7h6v7"></path>
+        </svg>
+    </button>
+    <button class="tool-btn" id="btn-measure" title="Penggaris — Ukur Jarak di Peta" onclick="toggleMeasure()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.3 8.7L8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"></path>
+            <path d="m7.5 10.5 2 2"></path>
+            <path d="m10.5 7.5 2 2"></path>
+            <path d="m13.5 4.5 2 2"></path>
+            <path d="m4.5 13.5 2 2"></path>
+        </svg>
+    </button>
+    <button class="tool-btn" title="Street View — Lihat Kondisi Lapangan" onclick="openStreetView()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5.5" r="2.5"></circle>
+            <path d="M12 10v5"></path>
+            <path d="M8.5 12h7"></path>
+            <path d="M10 21l2-6 2 6"></path>
+        </svg>
+    </button>
 </div>
-<div id="measure-banner" class="measure-banner">Mode Ukur aktif — klik titik di peta. <a href="#" onclick="clearMeasure(); return false;" style="color:#5eead4; margin-left:6px;">Hapus</a></div>
+<div id="measure-banner" class="measure-banner">
+    Mode Ukur aktif — klik titik di peta. <a href="#" onclick="clearMeasure(); return false;" style="color:#5eead4; margin-left:6px; font-weight:700;">Hapus</a>
+</div>
 
+<!-- Basemap Kiri Bawah (Hanya Peta Jalan & Google Satelit) -->
 <div class="basemap-floating">
     <button class="bm-btn active" onclick="setBasemap('street', this)">Peta Jalan</button>
     <button class="bm-btn" onclick="setBasemap('satelit', this)">Google Satelit</button>
-    <button class="bm-btn" onclick="setBasemap('light', this)">Peta Terang</button>
 </div>
 
+<!-- Panel Kanan -->
 <div class="floating-panel">
     <div class="panel-nav">
         <button class="nav-pill active" onclick="switchTab('tab-peta', this)">Layer &amp; Unduh</button>
         <button class="nav-pill" onclick="switchTab('tab-meta', this)">Metadata</button>
-        <button class="nav-pill" onclick="switchTab('tab-ars', this)">Informasi</button>
+        <button class="nav-pill" onclick="switchTab('tab-ars', this)">Arsitektur</button>
     </div>
 
     <div class="panel-body">
@@ -369,14 +468,13 @@
                 </div>
             </div>
 
-            <!-- Metadata Ringkas & Atribusi Data -->
             <div class="meta-summary">
                 <strong>Metadata Ringkas &amp; Atribusi Data:</strong><br>
                 • <strong>Cakupan:</strong> Desa Waymuli, Kalianda, Lampung Selatan<br>
                 • <strong>CRS / Datum:</strong> EPSG:4326 (WGS 84)<br>
                 • <strong>Sumber &amp; Tahun:</strong> BIG / BPBD Lampung (2025–2026)<br>
                 • <strong>Lisensi:</strong> Terbuka untuk Pendidikan &amp; Riset (CC BY 4.0)<br>
-                • <strong>Tip Inspeksi:</strong> Klik langsung objek pada peta untuk membuka kartu atribut &amp; metadata.
+                • <strong>Tip Inspeksi:</strong> Klik objek pada peta untuk membuka kartu atribut &amp; metadata.
             </div>
         </div>
 
@@ -386,7 +484,7 @@
             <div class="meta-box">
                 <h4>1. Titik Evakuasi (Titik_Evakuasi.geojson)</h4>
                 <table>
-                    <tr><td>Geometri</td><td>Point (Paling Atas)</td></tr>
+                    <tr><td>Geometri</td><td>Point (Layer Teratas)</td></tr>
                     <tr><td>Tahun Akuisisi</td><td>2025–2026</td></tr>
                     <tr><td>Skala / Resolusi</td><td>1 : 10.000</td></tr>
                     <tr><td>Koordinat (CRS)</td><td>WGS 84 (EPSG:4326)</td></tr>
@@ -397,7 +495,7 @@
             <div class="meta-box">
                 <h4>2. Jalur Evakuasi (jalur_evakuasi.geojson)</h4>
                 <table>
-                    <tr><td>Geometri</td><td>LineString (Tengah)</td></tr>
+                    <tr><td>Geometri</td><td>LineString (Layer Tengah)</td></tr>
                     <tr><td>Tahun Akuisisi</td><td>2025–2026</td></tr>
                     <tr><td>Skala / Resolusi</td><td>1 : 10.000</td></tr>
                     <tr><td>Koordinat (CRS)</td><td>WGS 84 (EPSG:4326)</td></tr>
@@ -408,7 +506,7 @@
             <div class="meta-box">
                 <h4>3. Administrasi Desa (administrasi.geojson)</h4>
                 <table>
-                    <tr><td>Geometri</td><td>Polygon (Paling Bawah)</td></tr>
+                    <tr><td>Geometri</td><td>Polygon (Layer Terbawah)</td></tr>
                     <tr><td>Tahun Akuisisi</td><td>2024–2025</td></tr>
                     <tr><td>Skala / Resolusi</td><td>1 : 25.000</td></tr>
                     <tr><td>Koordinat (CRS)</td><td>WGS 84 (EPSG:4326)</td></tr>
@@ -418,22 +516,39 @@
             </div>
         </div>
 
-        <!-- TAB 3: INFORMASI & ARSITEKTUR -->
+        <!-- TAB 3: ARSITEKTUR (RAPI & MODERN) -->
         <div id="tab-ars" class="tab-pane">
-            <p class="group-label">Arsitektur Sistem WebGIS</p>
-            <div class="meta-box">
-                <h4>1. Data Tier (Basis Data Spasial)</h4>
-                Data vektor diolah menggunakan QGIS dalam format <strong>GeoPackage / Shapefile</strong> dan dikonversi ke <code>EPSG:4326 (WGS 84)</code> agar kompatibel di web.
-            </div>
-            <div class="arch-arrow">▼</div>
-            <div class="meta-box">
-                <h4>2. Server Tier (GitHub Pages)</h4>
-                Data spasial dipublikasikan dalam format <strong>GeoJSON</strong> melalui repositori <strong>GitHub Pages</strong> sehingga dapat diakses publik secara cepat tanpa server lokal.
-            </div>
-            <div class="arch-arrow">▼</div>
-            <div class="meta-box">
-                <h4>3. Client Tier (Web Browser)</h4>
-                Dibangun dengan <strong>HTML5, CSS3, JavaScript &amp; Leaflet.js</strong> dengan fitur kontrol layer berlapis, pop-up atribut/metadata, alat ukur jarak, dan unduhan data (GeoJSON &amp; SHP).
+            <p class="group-label">Arsitektur Sistem WebGIS (3-Tier)</p>
+            <div class="arch-timeline">
+                <div class="arch-step" data-step="1">
+                    <h4>Data Tier — Basis Data Spasial</h4>
+                    <p>Data vektor (Administrasi, Jalur, dan Titik Evakuasi) diolah dan di-<em>reproject</em> dari UTM Zone 48S ke <strong>WGS 84</strong> menggunakan QGIS agar akurat di web.</p>
+                    <div class="badge-row">
+                        <span class="tech-badge">QGIS</span>
+                        <span class="tech-badge">GeoPackage</span>
+                        <span class="tech-badge">EPSG:4326</span>
+                    </div>
+                </div>
+
+                <div class="arch-step" data-step="2">
+                    <h4>Server Tier — Publikasi &amp; Hosting</h4>
+                    <p>Data spasial diekspor ke format <strong>GeoJSON</strong> yang ringan dan di-hosting melalui <strong>GitHub Pages</strong> agar dapat diakses publik secara cepat tanpa server lokal.</p>
+                    <div class="badge-row">
+                        <span class="tech-badge">GeoJSON</span>
+                        <span class="tech-badge">GitHub Pages</span>
+                        <span class="tech-badge">HTTPS</span>
+                    </div>
+                </div>
+
+                <div class="arch-step" data-step="3">
+                    <h4>Client Tier — Antarmuka Peta Web</h4>
+                    <p>Ditampilkan secara interaktif di browser dengan <em>floating dashboard</em>, kontrol urutan layer, pop-up atribut/metadata, alat ukur jarak, dan unduhan data.</p>
+                    <div class="badge-row">
+                        <span class="tech-badge">HTML5 / CSS3</span>
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">Leaflet.js</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -444,8 +559,7 @@
     var defaultZoom = 13;
     var map = L.map('map', { zoomControl: true }).setView(defaultCenter, defaultZoom);
 
-    // Pane khusus untuk mengunci urutan layer:
-    // Administrasi (400 - bawah) < Jalur (500 - tengah) < Titik (650 - atas)
+    // Urutan Pane: Administrasi (400 - bawah) < Jalur (500 - tengah) < Titik (650 - atas)
     map.createPane('paneAdmin');
     map.getPane('paneAdmin').style.zIndex = 400;
 
@@ -457,8 +571,7 @@
 
     var baseLayers = {
         street: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { attribution: '&copy; Google Maps' }),
-        satelit: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { attribution: '&copy; Google Satellite' }),
-        light: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; CARTO' })
+        satelit: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { attribution: '&copy; Google Satellite' })
     };
     var currentBase = baseLayers.street.addTo(map);
 
@@ -515,7 +628,6 @@
             .catch(err => console.log('Gagal memuat ' + file + ':', err));
     }
 
-    // Muat 3 layer sesuai urutan pane & nama file persis di GitHub
     muatLayer('admin', './administrasi.geojson', 'Administrasi Desa', 'paneAdmin',
         { color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.08 },
         'CRS: EPSG:4326 | Sumber: BIG / Ina-Geoportal');
@@ -558,7 +670,7 @@
         btn.classList.add('active');
     }
 
-    // Fitur Alat Ukur Jarak
+    // Alat Ukur Jarak
     var measuring = false;
     var measurePoints = [];
     var measureLine = null;
@@ -576,7 +688,7 @@
         if (measureLine) { map.removeLayer(measureLine); measureLine = null; }
         measureMarkers.forEach(m => map.removeLayer(m));
         measureMarkers = [];
-        document.getElementById('measure-banner').innerHTML = 'Mode Ukur aktif — klik titik di peta. <a href="#" onclick="clearMeasure(); return false;" style="color:#5eead4; margin-left:6px;">Hapus</a>';
+        document.getElementById('measure-banner').innerHTML = 'Mode Ukur aktif — klik titik di peta. <a href="#" onclick="clearMeasure(); return false;" style="color:#5eead4; margin-left:6px; font-weight:700;">Hapus</a>';
     }
 
     map.on('click', function(e) {
@@ -592,7 +704,7 @@
             totalDist += measurePoints[i - 1].distanceTo(measurePoints[i]);
         }
         var label = totalDist >= 1000 ? (totalDist / 1000).toFixed(2) + ' km' : Math.round(totalDist) + ' m';
-        document.getElementById('measure-banner').innerHTML = 'Jarak: <strong>' + label + '</strong> <a href="#" onclick="clearMeasure(); return false;" style="color:#5eead4; margin-left:8px;">Hapus</a>';
+        document.getElementById('measure-banner').innerHTML = 'Jarak: <strong>' + label + '</strong> <a href="#" onclick="clearMeasure(); return false;" style="color:#5eead4; margin-left:8px; font-weight:700;">Hapus</a>';
     });
 
     function openStreetView() {
